@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECrora Learning Center – Untuk Masa Depan Anak Anda</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-deep:   #0a2d6e;
+    --blue-mid:    #1557bf;
+    --blue-bright: #2979ff;
+    --blue-light:  #5ea4f5;
+    --blue-pale:   #ddeeff;
+    --yellow:      #ffc107;
+    --yellow-dark: #e6a800;
+    --orange:      #ff6f00;
+    --green:       #2ecc71;
+    --red:         #e53935;
+    --white:       #ffffff;
+    --text-dark:   #1a1a2e;
+    --shadow:      0 8px 32px rgba(10,45,110,0.18);
+    --radius:      20px;
+    --radius-sm:   12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--blue-deep);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── BUBBLES BACKGROUND ─── */
+  .bubbles-bg {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .bubble {
+    position: absolute; border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    animation: float linear infinite;
+  }
+  @keyframes float {
+    0%   { transform: translateY(110vh) scale(0.8); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(10,45,110,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 2px solid rgba(255,193,7,0.3);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.4); }
+
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo .owl-icon {
+    width: 44px; height: 44px;
+    background: var(--yellow);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 0 0 3px rgba(255,193,7,0.3);
+    animation: pulse 3s infinite;
+  }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 0 3px rgba(255,193,7,0.3)} 50%{box-shadow:0 0 0 8px rgba(255,193,7,0.1)} }
+  .nav-logo span { font-family:'Baloo 2',cursive; font-weight:800; font-size:1.3rem; color:var(--yellow); letter-spacing:.5px; }
+
+  .nav-links {
+    display: flex; gap: 4px; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: .85rem;
+    padding: 7px 13px;
+    border-radius: 30px;
+    transition: all .2s;
+    letter-spacing: .3px;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--yellow);
+    color: var(--blue-deep);
+  }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    color: var(--blue-deep) !important;
+    font-weight: 800 !important;
+    padding: 8px 18px !important;
+    border-radius: 30px !important;
+    box-shadow: 0 4px 14px rgba(255,193,7,0.4);
+    animation: bounce-cta 2s infinite;
+  }
+  @keyframes bounce-cta { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px;
+  }
+  .hamburger span {
+    width: 26px; height: 3px; background: var(--white); border-radius: 3px; transition: all .3s;
+  }
+
+  .mobile-menu {
+    display: none; position: fixed; top: 68px; left: 0; right: 0;
+    background: rgba(10,45,110,0.98);
+    padding: 20px; z-index: 999;
+    border-bottom: 2px solid var(--yellow);
+  }
+  .mobile-menu.open { display: block; }
+  .mobile-menu a {
+    display: block; color: var(--white); text-decoration: none;
+    padding: 13px 16px; border-radius: var(--radius-sm);
+    font-weight: 700; transition: all .2s; margin-bottom: 4px;
+  }
+  .mobile-menu a:hover { background: var(--yellow); color: var(--blue-deep); }
+
+  /* ─── HERO ─── */
+  #home {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #0a2d6e 0%, #1557bf 50%, #0a2d6e 100%);
+  }
+  .hero-shapes {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .hero-shapes .shape {
+    position: absolute; border-radius: 50%; opacity: .12;
+  }
+  .hero-shapes .s1 { width:500px;height:500px;background:var(--yellow);top:-150px;right:-100px; }
+  .hero-shapes .s2 { width:300px;height:300px;background:var(--blue-light);bottom:-100px;left:-80px; }
+  .hero-shapes .s3 { width:150px;height:150px;background:var(--orange);top:40%;left:40%; }
+
+  /* Stars */
+  .star-field { position: absolute; inset: 0; pointer-events: none; }
+  .star { position: absolute; width: 6px; height: 6px; background: var(--yellow); border-radius: 50%; animation: twinkle 2s infinite alternate; }
+  @keyframes twinkle { 0%{opacity:.2;transform:scale(.8)} 100%{opacity:1;transform:scale(1.4)} }
+
+  .hero-content { position: relative; z-index: 1; max-width: 600px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,193,7,0.15);
+    border: 2px solid var(--yellow);
+    border-radius: 30px; padding: 7px 18px; margin-bottom: 24px;
+    font-size: .85rem; font-weight: 700; color: var(--yellow);
+    animation: fadeInUp .6s both;
+  }
+  .hero-badge .dot { width:8px;height:8px;background:var(--yellow);border-radius:50%;animation:blink 1.2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+  .hero-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    animation: fadeInUp .7s .1s both;
+  }
+  .hero-title .highlight { color: var(--yellow); }
+
+  .hero-sub {
+    font-size: 1.05rem; font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.7; margin-bottom: 36px;
+    animation: fadeInUp .7s .2s both;
+  }
+
+  .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeInUp .7s .3s both; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    color: var(--blue-deep); font-weight: 800; font-size: 1rem;
+    padding: 14px 30px; border-radius: 40px; text-decoration: none;
+    border: none; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255,193,7,0.45);
+    transition: all .3s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 28px rgba(255,193,7,0.6); }
+  .btn-secondary {
+    background: transparent; color: var(--white); font-weight: 700; font-size: 1rem;
+    padding: 13px 28px; border-radius: 40px; text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.45); cursor: pointer;
+    transition: all .3s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.12); border-color: var(--white); }
+
+  .hero-stats {
+    display: flex; gap: 30px; margin-top: 48px; flex-wrap: wrap;
+    animation: fadeInUp .7s .4s both;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family:'Baloo 2',cursive; font-size: 2.2rem; font-weight:900; color:var(--yellow); line-height:1; }
+  .stat-label { font-size: .8rem; font-weight:600; color: rgba(255,255,255,0.7); margin-top:2px; }
+
+  .hero-mascot {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    animation: float-mascot 4s ease-in-out infinite;
+    z-index: 1;
+  }
+  @keyframes float-mascot { 0%,100%{transform:translateY(-50%) rotate(-2deg)} 50%{transform:translateY(calc(-50% - 18px)) rotate(2deg)} }
+  .mascot-svg { width: min(320px, 38vw); height: auto; }
+
+  @keyframes fadeInUp {
+    from { opacity:0; transform:translateY(24px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* ─── SECTIONS COMMON ─── */
+  section { position: relative; padding: 90px 5%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-tag {
+    display: inline-block;
+    background: rgba(255,193,7,0.15);
+    color: var(--yellow); border: 1.5px solid var(--yellow);
+    border-radius: 30px; padding: 5px 18px;
+    font-size: .8rem; font-weight: 800;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(1.7rem, 3.5vw, 2.7rem);
+    font-weight: 900; line-height: 1.2; margin-bottom: 14px;
+  }
+  .section-sub {
+    color: rgba(255,255,255,0.75); font-size: 1rem;
+    font-weight: 600; max-width: 560px; line-height: 1.7;
+  }
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .section-header .section-sub { margin: 0 auto; }
+
+  /* wavy divider */
+  .wave-divider { width:100%; line-height:0; }
+  .wave-divider svg { display:block; }
+
+  /* ─── LAYANAN / PROGRAMS ─── */
+  #layanan { background: linear-gradient(180deg, #0d3aab 0%, #0a2d6e 100%); }
+
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .program-card {
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    transition: all .35s;
+    position: relative; overflow: hidden;
+  }
+  .program-card::before {
+    content:''; position:absolute; top:0;left:0;right:0; height:4px;
+    background: linear-gradient(90deg, var(--yellow), var(--orange));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .35s;
+  }
+  .program-card:hover { transform: translateY(-8px); background: rgba(255,255,255,0.12); border-color: var(--yellow); }
+  .program-card:hover::before { transform: scaleX(1); }
+
+  .prog-icon {
+    width: 60px; height: 60px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; margin-bottom: 18px;
+  }
+  .prog-title { font-family:'Baloo 2',cursive; font-size: 1.2rem; font-weight:800; color:var(--yellow); margin-bottom:10px; }
+  .prog-desc { font-size: .9rem; color: rgba(255,255,255,0.8); line-height:1.7; }
+
+  .ages-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,193,7,0.12);
+    border-radius: 30px; padding: 4px 14px; margin-top: 14px;
+    font-size: .78rem; font-weight: 700; color: var(--yellow);
+  }
+
+  /* ─── HARGA / PRICING ─── */
+  #harga { background: linear-gradient(180deg, #0a2d6e 0%, #061a45 100%); }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 28px; align-items: start;
+  }
+  .price-card {
+    border-radius: var(--radius);
+    padding: 36px 30px;
+    position: relative; overflow: hidden;
+    transition: transform .35s;
+  }
+  .price-card:hover { transform: translateY(-10px) scale(1.02); }
+
+  .price-regular {
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.15);
+  }
+  .price-semi {
+    background: linear-gradient(145deg, #1557bf, #0d3aab);
+    border: 2px solid var(--blue-light);
+    box-shadow: 0 0 0 6px rgba(21,87,191,0.15);
+  }
+  .price-private {
+    background: linear-gradient(145deg, #0a2d6e, #1557bf);
+    border: 2px solid var(--yellow);
+    box-shadow: var(--shadow);
+  }
+
+  .price-badge-popular {
+    position: absolute; top: 18px; right: -28px;
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    color: var(--blue-deep); font-size: .72rem; font-weight: 900;
+    padding: 5px 40px; transform: rotate(45deg);
+    letter-spacing: .8px; text-transform: uppercase;
+  }
+
+  .price-icon { font-size: 2.8rem; margin-bottom: 16px; display: block; }
+  .price-type { font-size: .8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--yellow); margin-bottom: 8px; }
+  .price-name { font-family:'Baloo 2',cursive; font-size: 1.5rem; font-weight:900; margin-bottom: 6px; }
+  .price-tagline { font-size: .85rem; color: rgba(255,255,255,0.7); margin-bottom: 24px; }
+  .price-amount {
+    font-family:'Baloo 2',cursive;
+    font-size: 2.4rem; font-weight: 900; color: var(--yellow);
+    margin-bottom: 6px; line-height: 1;
+  }
+  .price-period { font-size: .8rem; color: rgba(255,255,255,0.6); margin-bottom: 28px; }
+  .price-features { list-style: none; margin-bottom: 30px; }
+  .price-features li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: .9rem; padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    color: rgba(255,255,255,0.85);
+  }
+  .price-features li:last-child { border: none; }
+  .price-features .check { color: var(--green); font-size: 1rem; flex-shrink:0; margin-top: 2px; }
+
+  .btn-pricing {
+    width: 100%; padding: 14px; border-radius: 40px;
+    font-weight: 800; font-size: 1rem; cursor: pointer;
+    text-align: center; text-decoration: none; display: block;
+    transition: all .3s; border: none;
+  }
+  .btn-pricing-outline {
+    background: transparent; color: var(--white);
+    border: 2px solid rgba(255,255,255,0.35);
+  }
+  .btn-pricing-outline:hover { background: rgba(255,255,255,0.1); }
+  .btn-pricing-filled {
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    color: var(--blue-deep);
+    box-shadow: 0 6px 20px rgba(255,193,7,0.4);
+  }
+  .btn-pricing-filled:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(255,193,7,0.6); }
+
+  /* ─── BENEFIT ─── */
+  #benefit { background: linear-gradient(180deg, #061a45 0%, #0a2d6e 100%); }
+
+  .benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+  }
+  .benefit-card {
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 28px 24px; text-align: center;
+    transition: all .35s;
+  }
+  .benefit-card:hover { background: rgba(255,193,7,0.08); border-color: var(--yellow); transform: translateY(-6px); }
+  .benefit-icon-wrap {
+    width: 68px; height: 68px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; margin: 0 auto 18px;
+    box-shadow: 0 8px 20px rgba(255,193,7,0.3);
+  }
+  .benefit-title { font-family:'Baloo 2',cursive; font-size: 1.05rem; font-weight:800; color:var(--yellow); margin-bottom:10px; }
+  .benefit-desc { font-size: .88rem; color: rgba(255,255,255,0.78); line-height: 1.7; }
+
+  /* ─── TESTIMONY ─── */
+  #testimoni { background: linear-gradient(180deg, #0a2d6e 0%, #0d3aab 100%); }
+  .testimony-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+  }
+  .testi-card {
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius); padding: 28px 24px;
+    transition: all .3s;
+  }
+  .testi-card:hover { transform: translateY(-5px); border-color: var(--yellow); }
+  .testi-stars { color: var(--yellow); font-size: 1rem; margin-bottom: 14px; letter-spacing:2px; }
+  .testi-text { font-size: .9rem; color: rgba(255,255,255,0.85); line-height:1.7; font-style: italic; margin-bottom:20px; }
+  .testi-author { display:flex; align-items:center; gap:12px; }
+  .testi-avatar {
+    width:46px; height:46px; border-radius:50%;
+    background: linear-gradient(135deg, var(--blue-light), var(--yellow));
+    display: flex; align-items:center; justify-content:center;
+    font-size: 1.2rem; font-weight:900; color:var(--blue-deep);
+  }
+  .testi-name { font-weight:800; font-size:.9rem; }
+  .testi-role { font-size:.78rem; color:rgba(255,255,255,0.6); }
+
+  /* ─── DOKUMENTASI ─── */
+  #dokumentasi { background: linear-gradient(180deg, #0d3aab 0%, #0a2d6e 100%); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .gallery-item {
+    border-radius: var(--radius-sm); overflow: hidden;
+    aspect-ratio: 4/3; position: relative; cursor: pointer;
+    transition: transform .35s;
+  }
+  .gallery-item:hover { transform: scale(1.04); }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px;
+    font-size: 2rem; color: var(--white);
+  }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(10,45,110,0.7);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity .3s;
+    font-size: 2rem;
+  }
+  .gallery-label { font-size: .82rem; font-weight: 700; color: rgba(255,255,255,0.85); }
+
+  /* ─── HISTORY / ABOUT ─── */
+  #history { background: linear-gradient(180deg, #0a2d6e 0%, #061a45 100%); }
+  .history-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .history-visual {
+    position: relative;
+  }
+  .history-card-main {
+    background: linear-gradient(145deg, #1557bf, #0d3aab);
+    border: 2px solid rgba(255,193,7,0.3);
+    border-radius: var(--radius); padding: 36px;
+    text-align: center;
+  }
+  .history-year {
+    font-family:'Baloo 2',cursive; font-size:4rem; font-weight:900;
+    color: var(--yellow); line-height:1; margin-bottom: 8px;
+  }
+  .history-founded { font-size:.9rem; color:rgba(255,255,255,0.75); margin-bottom:24px; }
+  .history-badges { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+  .history-badge {
+    background: rgba(255,193,7,0.12); border:1px solid var(--yellow);
+    border-radius: 30px; padding: 6px 16px;
+    font-size:.78rem; font-weight:700; color:var(--yellow);
+  }
+  .history-float {
+    position: absolute; bottom: -20px; right: -20px;
+    background: linear-gradient(135deg,var(--yellow),var(--orange));
+    border-radius: var(--radius-sm); padding: 16px 22px;
+    text-align: center; box-shadow: var(--shadow);
+  }
+  .history-float-num { font-family:'Baloo 2',cursive; font-size:1.8rem; font-weight:900; color:var(--blue-deep); line-height:1; }
+  .history-float-label { font-size:.72rem; font-weight:700; color:var(--blue-deep); margin-top:2px; }
+
+  .timeline { margin-top:36px; }
+  .timeline-item {
+    display: flex; gap: 18px; margin-bottom:28px; align-items:flex-start;
+  }
+  .tl-dot {
+    width: 14px; height: 14px; border-radius:50%;
+    background: var(--yellow); flex-shrink:0; margin-top:5px;
+    box-shadow: 0 0 0 4px rgba(255,193,7,0.2);
+  }
+  .tl-year { font-family:'Baloo 2',cursive; font-weight:800; color:var(--yellow); min-width:50px; }
+  .tl-text { font-size:.9rem; color:rgba(255,255,255,0.82); line-height:1.6; }
+
+  /* ─── FAQ ─── */
+  #faq { background: linear-gradient(180deg, #061a45 0%, #0a2d6e 100%); }
+  .faq-list { max-width: 780px; margin: 0 auto; }
+  .faq-item {
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-sm); margin-bottom:12px; overflow:hidden;
+    transition: border-color .3s;
+  }
+  .faq-item.open { border-color: var(--yellow); }
+  .faq-q {
+    padding: 20px 24px; cursor: pointer;
+    display:flex; justify-content:space-between; align-items:center; gap:14px;
+    font-weight:700; font-size:.95rem;
+  }
+  .faq-arrow { color:var(--yellow); font-size:1.2rem; transition:transform .3s; flex-shrink:0; }
+  .faq-item.open .faq-arrow { transform:rotate(180deg); }
+  .faq-a {
+    max-height: 0; overflow:hidden;
+    transition: max-height .4s ease, padding .3s;
+    padding: 0 24px;
+    font-size:.9rem; color:rgba(255,255,255,0.8); line-height:1.7;
+  }
+  .faq-item.open .faq-a { max-height:200px; padding:0 24px 20px; }
+
+  /* ─── KONTAK ─── */
+  #kontak { background: linear-gradient(180deg, #0a2d6e 0%, #061a45 100%); }
+  .kontak-grid { display:grid; grid-template-columns: 1fr 1fr; gap:50px; align-items:start; }
+  .kontak-info { }
+  .kontak-title { font-family:'Baloo 2',cursive; font-size:2rem; font-weight:900; margin-bottom:16px; }
+  .kontak-desc { font-size:.95rem; color:rgba(255,255,255,0.8); line-height:1.7; margin-bottom:36px; }
+  .contact-items { display:flex; flex-direction:column; gap:16px; }
+  .contact-item {
+    display:flex; align-items:center; gap:16px;
+    background: rgba(255,255,255,0.07); border:1.5px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-sm); padding:16px 20px;
+    text-decoration:none; color:var(--white);
+    transition:all .3s;
+  }
+  .contact-item:hover { background:rgba(255,193,7,0.1); border-color:var(--yellow); transform:translateX(5px); }
+  .contact-item-icon {
+    width:48px; height:48px; border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.4rem; flex-shrink:0;
+  }
+  .ci-wa   { background:linear-gradient(135deg,#25d366,#128c7e); }
+  .ci-fb   { background:linear-gradient(135deg,#1877f2,#0d5abf); }
+  .ci-mail { background:linear-gradient(135deg,#ea4335,#c62828); }
+  .ci-loc  { background:linear-gradient(135deg,#ff6f00,#e65100); }
+  .contact-item-label { font-size:.78rem; color:rgba(255,255,255,0.6); margin-bottom:2px; }
+  .contact-item-value { font-weight:700; font-size:.92rem; }
+
+  /* form */
+  .kontak-form {
+    background: rgba(255,255,255,0.06); border:1.5px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius); padding:36px 30px;
+  }
+  .form-title { font-family:'Baloo 2',cursive; font-size:1.3rem; font-weight:800; color:var(--yellow); margin-bottom:24px; }
+  .form-group { margin-bottom:18px; }
+  .form-group label { display:block; font-size:.85rem; font-weight:700; margin-bottom:7px; color:rgba(255,255,255,0.85); }
+  .form-group input, .form-group textarea, .form-group select {
+    width:100%; padding:12px 16px;
+    background: rgba(255,255,255,0.08); border:1.5px solid rgba(255,255,255,0.15);
+    border-radius:var(--radius-sm); color:var(--white); font-family:'Nunito',sans-serif; font-size:.9rem;
+    transition:border-color .3s; outline:none;
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color:rgba(255,255,255,0.4); }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:var(--yellow); }
+  .form-group textarea { resize:vertical; min-height:100px; }
+  .form-group select option { background:#0a2d6e; color:var(--white); }
+  .form-submit {
+    width:100%; padding:14px; border:none; cursor:pointer;
+    background: linear-gradient(135deg,var(--yellow),var(--orange));
+    color:var(--blue-deep); font-weight:800; font-size:1rem;
+    border-radius:40px; font-family:'Nunito',sans-serif;
+    box-shadow:0 6px 20px rgba(255,193,7,0.4);
+    transition:all .3s;
+  }
+  .form-submit:hover { transform:translateY(-3px); box-shadow:0 10px 28px rgba(255,193,7,0.6); }
+
+  /* ─── PROMO BANNER ─── */
+  .promo-banner {
+    background: linear-gradient(135deg,var(--yellow),var(--orange));
+    color: var(--blue-deep);
+    text-align:center; padding:24px 5%;
+    position:relative; overflow:hidden;
+  }
+  .promo-banner h3 { font-family:'Baloo 2',cursive; font-size:1.5rem; font-weight:900; margin-bottom:6px; }
+  .promo-banner p { font-size:.9rem; font-weight:700; margin-bottom:16px; }
+  .promo-banner .btn-promo {
+    display:inline-block; background:var(--blue-deep); color:var(--yellow);
+    font-weight:800; padding:12px 30px; border-radius:40px; text-decoration:none;
+    transition:all .3s; font-size:.95rem;
+  }
+  .promo-banner .btn-promo:hover { background:#061a45; transform:scale(1.05); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #040e25;
+    padding: 50px 5% 30px;
+    border-top: 2px solid rgba(255,193,7,0.2);
+  }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; max-width:1200px; margin:0 auto 40px; }
+  .footer-brand .logo-wrap { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+  .footer-brand .owl { font-size:2rem; background:var(--yellow); width:50px; height:50px; border-radius:50%; display:flex;align-items:center;justify-content:center; }
+  .footer-brand .brand-name { font-family:'Baloo 2',cursive; font-size:1.4rem; font-weight:900; color:var(--yellow); }
+  .footer-brand p { font-size:.85rem; color:rgba(255,255,255,0.65); line-height:1.7; max-width:260px; }
+  .footer-col h4 { font-family:'Baloo 2',cursive; font-weight:800; color:var(--yellow); margin-bottom:16px; font-size:1rem; }
+  .footer-col ul { list-style:none; }
+  .footer-col ul li { margin-bottom:10px; }
+  .footer-col ul li a { color:rgba(255,255,255,0.65); text-decoration:none; font-size:.85rem; transition:color .2s; }
+  .footer-col ul li a:hover { color:var(--yellow); }
+  .footer-bottom {
+    max-width:1200px; margin:0 auto;
+    border-top:1px solid rgba(255,255,255,0.08);
+    padding-top:24px; text-align:center;
+    font-size:.82rem; color:rgba(255,255,255,0.45);
+  }
+  .footer-bottom span { color:var(--yellow); }
+
+  /* ─── SCROLL TOP ─── */
+  .scroll-top {
+    position:fixed; bottom:28px; right:28px; z-index:999;
+    width:50px; height:50px; border-radius:50%;
+    background:linear-gradient(135deg,var(--yellow),var(--orange));
+    color:var(--blue-deep); font-size:1.4rem; font-weight:900;
+    border:none; cursor:pointer;
+    box-shadow:0 6px 20px rgba(255,193,7,0.4);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transition:all .3s;
+    transform:translateY(10px);
+  }
+  .scroll-top.visible { opacity:1; pointer-events:auto; transform:translateY(0); }
+  .scroll-top:hover { transform:translateY(-3px) scale(1.1); }
+
+  /* ─── WA FLOAT ─── */
+  .wa-float {
+    position:fixed; bottom:90px; right:28px; z-index:999;
+    width:54px; height:54px; border-radius:50%;
+    background:#25d366; color:#fff; font-size:1.6rem;
+    border:none; cursor:pointer;
+    box-shadow:0 6px 20px rgba(37,211,102,0.45);
+    display:flex; align-items:center; justify-content:center;
+    text-decoration:none;
+    animation:wa-pulse 2.5s infinite;
+    transition:transform .3s;
+  }
+  .wa-float:hover { transform:scale(1.15); }
+  @keyframes wa-pulse { 0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,0.5)} 50%{box-shadow:0 0 0 12px rgba(37,211,102,0)} }
+
+  /* ─── OBSERVER ANIM ─── */
+  .reveal { opacity:0; transform:translateY(30px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+  .reveal-left { opacity:0; transform:translateX(-40px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal-left.visible { opacity:1; transform:translateX(0); }
+  .reveal-right { opacity:0; transform:translateX(40px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal-right.visible { opacity:1; transform:translateX(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .nav-links { display:none; }
+    .hamburger { display:flex; }
+    .hero-mascot { display:none; }
+    .history-layout { grid-template-columns:1fr; gap:36px; }
+    .kontak-grid { grid-template-columns:1fr; }
+    .footer-grid { grid-template-columns:1fr 1fr; }
+    .hero-stats { gap:20px; }
+  }
+  @media (max-width: 600px) {
+    section { padding:70px 5%; }
+    .footer-grid { grid-template-columns:1fr; }
+    .history-float { right:0; }
+    .hero-buttons { flex-direction:column; align-items:flex-start; }
+    .pricing-grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating bubbles background -->
+<div class="bubbles-bg" id="bubblesContainer"></div>
+
+<!-- ── NAVIGATION ── -->
+<nav id="mainNav">
+  <a href="#home" class="nav-logo">
+    <div class="owl-icon">🦉</div>
+    <span>ECrora</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#layanan">Layanan</a></li>
+    <li><a href="#harga">Harga</a></li>
+    <li><a href="#benefit">Benefit</a></li>
+    <li><a href="#dokumentasi">Dokumentasi</a></li>
+    <li><a href="#history">History</a></li>
+    <li><a href="#testimoni">Testimoni</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+    <li><a href="https://wa.me/6281342662184" class="nav-cta" target="_blank">📞 Daftar Sekarang</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMobile()">🏠 Home</a>
+  <a href="#layanan" onclick="closeMobile()">📚 Layanan</a>
+  <a href="#harga" onclick="closeMobile()">💰 Harga</a>
+  <a href="#benefit" onclick="closeMobile()">✨ Benefit</a>
+  <a href="#dokumentasi" onclick="closeMobile()">📷 Dokumentasi</a>
+  <a href="#history" onclick="closeMobile()">📖 History</a>
+  <a href="#testimoni" onclick="closeMobile()">💬 Testimoni</a>
+  <a href="#faq" onclick="closeMobile()">❓ FAQ</a>
+  <a href="#kontak" onclick="closeMobile()">📞 Kontak</a>
+  <a href="https://wa.me/6281342662184" target="_blank" style="background:linear-gradient(135deg,#ffc107,#ff6f00);color:#0a2d6e;margin-top:8px;">💬 Daftar Sekarang!</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="home">
+  <!-- shapes -->
+  <div class="hero-shapes">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+    <div class="shape s3"></div>
+  </div>
+  <div class="star-field" id="starField"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="dot"></div>
+      Seluruh Kota Manado
+    </div>
+    <h1 class="hero-title">
+      Untuk <span class="highlight">Masa Depan</span><br>
+      Anak Anda! 🎓
+    </h1>
+    <p class="hero-sub">
+      ECrora Learning Center hadir untuk mendampingi tumbuh kembang dan
+      potensi terbaik anak secara menyeluruh — dari anak-anak, remaja, hingga dewasa.
+    </p>
+    <div class="hero-buttons">
+      <a href="https://wa.me/6281342662184?text=Halo%20ECrora%2C%20saya%20ingin%20mendaftar!" target="_blank" class="btn-primary">
+        💬 Daftar via WhatsApp
+      </a>
+      <a href="#layanan" class="btn-secondary">
+        📚 Lihat Program
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num" id="counterStudents">0</div>
+        <div class="stat-label">Murid Aktif</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="counterPrograms">0</div>
+        <div class="stat-label">Program Unggulan</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="counterYears">0</div>
+        <div class="stat-label">Tahun Berpengalaman</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mascot SVG -->
+  <div class="hero-mascot">
+    <svg class="mascot-svg" viewBox="0 0 280 320" xmlns="http://www.w3.org/2000/svg">
+      <!-- Body -->
+      <ellipse cx="140" cy="220" rx="90" ry="95" fill="#1557bf"/>
+      <!-- Belly -->
+      <ellipse cx="140" cy="245" rx="56" ry="60" fill="rgba(255,255,255,0.12)"/>
+      <!-- Head -->
+      <ellipse cx="140" cy="110" rx="80" ry="80" fill="#1557bf"/>
+      <!-- Ears/horns -->
+      <ellipse cx="85" cy="50" rx="18" ry="28" fill="#1557bf" transform="rotate(-15 85 50)"/>
+      <ellipse cx="195" cy="50" rx="18" ry="28" fill="#1557bf" transform="rotate(15 195 50)"/>
+      <!-- Eyes background -->
+      <circle cx="112" cy="105" r="28" fill="white"/>
+      <circle cx="168" cy="105" r="28" fill="white"/>
+      <!-- Eye yellow rings -->
+      <circle cx="112" cy="105" r="22" fill="#ffc107"/>
+      <circle cx="168" cy="105" r="22" fill="#ffc107"/>
+      <!-- Pupils -->
+      <circle cx="112" cy="105" r="13" fill="#1a1a2e"/>
+      <circle cx="168" cy="105" r="13" fill="#1a1a2e"/>
+      <!-- Eye shine -->
+      <circle cx="117" cy="99" r="5" fill="white"/>
+      <circle cx="173" cy="99" r="5" fill="white"/>
+      <!-- Beak -->
+      <polygon points="140,128 126,150 154,150" fill="#ffc107"/>
+      <!-- Graduation cap -->
+      <rect x="70" y="35" width="140" height="14" rx="5" fill="#0a2d6e"/>
+      <ellipse cx="140" cy="35" rx="60" ry="12" fill="#0a2d6e"/>
+      <line x1="200" y1="35" x2="220" y2="60" stroke="#ffc107" stroke-width="3"/>
+      <circle cx="220" cy="62" r="8" fill="#ffc107"/>
+      <!-- Wings -->
+      <ellipse cx="52" cy="210" rx="38" ry="60" fill="#0d3aab" transform="rotate(-15 52 210)"/>
+      <ellipse cx="228" cy="210" rx="38" ry="60" fill="#0d3aab" transform="rotate(15 228 210)"/>
+      <!-- Book -->
+      <rect x="100" y="260" width="80" height="52" rx="6" fill="#ffc107"/>
+      <rect x="100" y="260" width="40" height="52" rx="6" fill="#e6a800"/>
+      <line x1="140" y1="262" x2="140" y2="310" stroke="#0a2d6e" stroke-width="2"/>
+      <!-- ABC text on book -->
+      <text x="114" y="290" font-family="Arial" font-size="11" fill="#0a2d6e" font-weight="900">ABC</text>
+      <!-- Feet -->
+      <ellipse cx="110" cy="307" rx="20" ry="10" fill="#ffc107"/>
+      <ellipse cx="170" cy="307" rx="20" ry="10" fill="#ffc107"/>
+      <!-- Stars around -->
+      <text x="20" y="80" font-size="20" fill="#ffc107" opacity="0.8">⭐</text>
+      <text x="235" y="160" font-size="16" fill="#ffc107" opacity="0.7">✨</text>
+      <text x="15" y="200" font-size="14" fill="#ffc107" opacity="0.6">🌟</text>
+    </svg>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner">
+  <h3>🎉 PROMO SPESIAL – World Creativity & Innovation Day!</h3>
+  <p>Konsultasi & Observasi Perkembangan Anak <strong>GRATIS!</strong> Guru datang langsung ke rumah Anda. Hanya biaya transport IDR 50.000 untuk seluruh Kota Manado.</p>
+  <a href="https://wa.me/6281342662184?text=Halo%20saya%20ingin%20konsultasi%20gratis!" target="_blank" class="btn-promo">Klaim Sekarang! 🚀</a>
+</div>
+
+<!-- ── LAYANAN ── -->
+<section id="layanan">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">📚 Program Kami</div>
+      <h2 class="section-title">Layanan Unggulan ECrora</h2>
+      <p class="section-sub">Program lengkap dari dasar hingga mahir — dirancang untuk anak-anak, remaja, dan dewasa.</p>
+    </div>
+    <div class="programs-grid">
+      <div class="program-card reveal">
+        <div class="prog-icon" style="background:rgba(33,150,243,0.2)">🔤</div>
+        <div class="prog-title">Bahasa Inggris</div>
+        <div class="prog-desc">Program kursus Bahasa Inggris komprehensif mulai dari percakapan sehari-hari, grammar, hingga persiapan ujian internasional. Metode fun & interactive!</div>
+        <div class="ages-badge">👶 Anak • 🧑 Remaja • 🧑‍💼 Dewasa</div>
+      </div>
+      <div class="program-card reveal">
+        <div class="prog-icon" style="background:rgba(76,175,80,0.2)">📝</div>
+        <div class="prog-title">Calistung</div>
+        <div class="prog-desc">Program membaca, menulis, dan berhitung yang menyenangkan untuk membangun fondasi belajar yang kuat bagi anak usia dini.</div>
+        <div class="ages-badge">👶 Anak-anak</div>
+      </div>
+      <div class="program-card reveal">
+        <div class="prog-icon" style="background:rgba(255,152,0,0.2)">🔢</div>
+        <div class="prog-title">Matematika</div>
+        <div class="prog-desc">Belajar matematika dengan pendekatan kreatif yang membuat angka menjadi menyenangkan. Dari operasi dasar hingga aljabar dan geometri.</div>
+        <div class="ages-badge">👶 Anak • 🧑 Remaja • 🧑‍💼 Dewasa</div>
+      </div>
+      <div class="program-card reveal">
+        <div class="prog-icon" style="background:rgba(233,30,99,0.2)">🏫</div>
+        <div class="prog-title">Bimbingan Belajar Sekolah</div>
+        <div class="prog-desc">Pendampingan semua mata pelajaran sesuai kurikulum sekolah. Bantu anak meningkatkan nilai dan kepercayaan diri di kelas.</div>
+        <div class="ages-badge">👶 Anak • 🧑 Remaja • 🧑‍💼 Dewasa</div>
+      </div>
+      <div class="program-card reveal">
+        <div class="prog-icon" style="background:rgba(156,39,176,0.2)">🤲</div>
+        <div class="prog-title">Sensori & Motorik</div>
+        <div class="prog-desc">Program khusus untuk meningkatkan fokus, emosi, dan koordinasi anak melalui aktivitas sensori yang terstruktur dan menyenangkan.</div>
+        <div class="ages-badge">👶 Anak-anak</div>
+      </div>
+      <div class="program-card reveal">
+        <div class="prog-icon" style="background:rgba(0,188,212,0.2)">💙</div>
+        <div class="prog-title">Pendampingan Anak Berkebutuhan Khusus</div>
+        <div class="prog-desc">Pendampingan profesional untuk anak dengan Speech Delay, ADHD, keterlambatan perkembangan, dan kebutuhan khusus lainnya.</div>
+        <div class="ages-badge">👶 Anak-anak</div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:40px;" class="reveal">
+      <div style="background:rgba(255,193,7,0.1); border:1.5px solid var(--yellow); border-radius:var(--radius); padding:20px 30px; display:inline-block;">
+        ⭐ Seluruh program dari <strong style="color:var(--yellow)">Level Dasar</strong> hingga <strong style="color:var(--green)">Mahir</strong> sesuai kebutuhan anak-anak, remaja, hingga dewasa.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HARGA ── -->
+<section id="harga">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">💰 Paket Kelas</div>
+      <h2 class="section-title">Pilih Paket yang Tepat</h2>
+      <p class="section-sub">Tiga pilihan kelas fleksibel sesuai kebutuhan dan budget Anda. Semua paket sudah termasuk materi belajar!</p>
+    </div>
+    <div class="pricing-grid">
+
+      <!-- Regular -->
+      <div class="price-card price-regular reveal">
+        <span class="price-icon">🏫</span>
+        <div class="price-type">Paket 1</div>
+        <div class="price-name">Regular Class</div>
+        <div class="price-tagline">Belajar seru bersama teman-teman</div>
+        <div class="price-amount">Rp 500.000</div>
+        <div class="price-period">/ bulan per murid</div>
+        <ul class="price-features">
+          <li><span class="check">✅</span>6–7 murid per kelas</li>
+          <li><span class="check">✅</span>Murid datang ke lokasi ECrora</li>
+          <li><span class="check">✅</span>Jadwal terstruktur & konsisten</li>
+          <li><span class="check">✅</span>Interaksi sosial aktif antar murid</li>
+          <li><span class="check">✅</span>Materi & modul belajar lengkap</li>
+          <li><span class="check">✅</span>Laporan perkembangan ke orang tua</li>
+        </ul>
+        <a href="https://wa.me/6281342662184?text=Halo%2C%20saya%20ingin%20daftar%20Regular%20Class!" target="_blank" class="btn-pricing btn-pricing-outline">Pilih Regular</a>
+      </div>
+
+      <!-- Semi Private -->
+      <div class="price-card price-semi reveal" style="transition-delay:.1s">
+        <div class="price-badge-popular">POPULER</div>
+        <span class="price-icon">👥</span>
+        <div class="price-type">Paket 2</div>
+        <div class="price-name">Semi Private Class</div>
+        <div class="price-tagline">Perhatian lebih, hasil lebih optimal</div>
+        <div class="price-amount">Rp 650.000</div>
+        <div class="price-period">/ bulan per murid</div>
+        <ul class="price-features">
+          <li><span class="check">✅</span>Murid datang ke lokasi ECrora</li>
+          <li><span class="check">✅</span>Jumlah murid terbatas & fokus</li>
+          <li><span class="check">✅</span>Perhatian pengajar lebih personal</li>
+          <li><span class="check">✅</span>Jadwal fleksibel sesuai kebutuhan</li>
+          <li><span class="check">✅</span>Kurikulum disesuaikan per murid</li>
+          <li><span class="check">✅</span>Laporan perkembangan rutin</li>
+        </ul>
+        <a href="https://wa.me/6281342662184?text=Halo%2C%20saya%20ingin%20daftar%20Semi%20Private%20Class!" target="_blank" class="btn-pricing btn-pricing-filled">Pilih Semi Private</a>
+      </div>
+
+      <!-- Private -->
+      <div class="price-card price-private reveal" style="transition-delay:.2s">
+        <span class="price-icon">🏠</span>
+        <div class="price-type">Paket 3</div>
+        <div class="price-name">Private Class</div>
+        <div class="price-tagline">Pengajar datang langsung ke rumah Anda</div>
+        <div class="price-amount">Rp 750.000</div>
+        <div class="price-period">/ bulan per murid</div>
+        <ul class="price-features">
+          <li><span class="check">✅</span>Pengajar datang ke rumah Anda</li>
+          <li><span class="check">✅</span>Sesi 1-on-1 penuh perhatian</li>
+          <li><span class="check">✅</span>Jadwal 100% fleksibel</li>
+          <li><span class="check">✅</span>Kurikulum khusus per individu</li>
+          <li><span class="check">✅</span>Progres tercepat & terukur</li>
+          <li><span class="check">✅</span>Laporan perkembangan detail</li>
+        </ul>
+        <a href="https://wa.me/6281342662184?text=Halo%2C%20saya%20ingin%20daftar%20Private%20Class!" target="_blank" class="btn-pricing btn-pricing-filled">Pilih Private</a>
+      </div>
+
+    </div>
+    <!-- Price note -->
+    <div style="text-align:center;margin-top:30px;" class="reveal">
+      <p style="color:rgba(255,255,255,0.65);font-size:.88rem;">
+        💡 Harga dapat berbeda tergantung program yang dipilih. Hubungi kami untuk konsultasi gratis!
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── BENEFIT ── -->
+<section id="benefit">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">✨ Keunggulan</div>
+      <h2 class="section-title">Mengapa Pilih ECrora?</h2>
+      <p class="section-sub">Kami berkomitmen memberikan pendampingan terbaik dengan standar kualitas tertinggi.</p>
+    </div>
+    <div class="benefit-grid">
+      <div class="benefit-card reveal">
+        <div class="benefit-icon-wrap">🎯</div>
+        <div class="benefit-title">Pendekatan Personal</div>
+        <div class="benefit-desc">Setiap anak unik. Kami menyesuaikan metode belajar dengan karakter dan kebutuhan masing-masing murid.</div>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon-wrap">📈</div>
+        <div class="benefit-title">Program Bertingkat</div>
+        <div class="benefit-desc">Dari level dasar hingga mahir, untuk semua usia — anak-anak, remaja, dan dewasa.</div>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon-wrap">👩‍🏫</div>
+        <div class="benefit-title">Pengajar Profesional</div>
+        <div class="benefit-desc">Tenaga pengajar tulus, sabar, dan profesional dengan pengalaman nyata di lapangan.</div>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon-wrap">💪</div>
+        <div class="benefit-title">Berpengalaman</div>
+        <div class="benefit-desc">Berpengalaman langsung menangani berbagai karakter dan kebutuhan khusus anak.</div>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon-wrap">🌈</div>
+        <div class="benefit-title">Lingkungan Nyaman</div>
+        <div class="benefit-desc">Suasana belajar yang nyaman, aman, dan menyenangkan agar anak semangat belajar setiap hari.</div>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon-wrap">📊</div>
+        <div class="benefit-title">Laporan Rutin</div>
+        <div class="benefit-desc">Perkembangan anak dipantau dan dilaporkan secara rutin kepada orang tua. Transparan & akuntabel.</div>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon-wrap">🎓</div>
+        <div class="benefit-title">Kuota Terbatas</div>
+        <div class="benefit-desc">Kami membatasi jumlah anak agar pendampingan lebih fokus, efektif, dan berkualitas maksimal.</div>
+      </div>
+      <div class="benefit-card reveal">
+        <div class="benefit-icon-wrap">🏆</div>
+        <div class="benefit-title">Terbukti Berhasil</div>
+        <div class="benefit-desc">Ratusan murid telah merasakan manfaat program ECrora dengan hasil nyata dan terukur.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DOKUMENTASI ── -->
+<section id="dokumentasi">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">📷 Galeri</div>
+      <h2 class="section-title">Dokumentasi Kegiatan</h2>
+      <p class="section-sub">Momen berharga kegiatan belajar bersama di ECrora Learning Center.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal" style="background:linear-gradient(135deg,#1557bf,#0d3aab)">
+        <div class="gallery-placeholder">
+          🎨
+          <div class="gallery-label">Aktivitas Kreatif</div>
+        </div>
+        <div class="gallery-overlay">🔍</div>
+      </div>
+      <div class="gallery-item reveal" style="background:linear-gradient(135deg,#0d3aab,#1557bf);transition-delay:.05s">
+        <div class="gallery-placeholder">
+          🔤
+          <div class="gallery-label">Kelas Bahasa Inggris</div>
+        </div>
+        <div class="gallery-overlay">🔍</div>
+      </div>
+      <div class="gallery-item reveal" style="background:linear-gradient(135deg,#1a237e,#1557bf);transition-delay:.1s">
+        <div class="gallery-placeholder">
+          🔢
+          <div class="gallery-label">Belajar Matematika</div>
+        </div>
+        <div class="gallery-overlay">🔍</div>
+      </div>
+      <div class="gallery-item reveal" style="background:linear-gradient(135deg,#1565c0,#0a2d6e);transition-delay:.15s">
+        <div class="gallery-placeholder">
+          📖
+          <div class="gallery-label">Sesi Membaca</div>
+        </div>
+        <div class="gallery-overlay">🔍</div>
+      </div>
+      <div class="gallery-item reveal" style="background:linear-gradient(135deg,#0d3aab,#1a237e);transition-delay:.2s">
+        <div class="gallery-placeholder">
+          🤝
+          <div class="gallery-label">Kegiatan Bersama</div>
+        </div>
+        <div class="gallery-overlay">🔍</div>
+      </div>
+      <div class="gallery-item reveal" style="background:linear-gradient(135deg,#1557bf,#1565c0);transition-delay:.25s">
+        <div class="gallery-placeholder">
+          🏆
+          <div class="gallery-label">Pencapaian Murid</div>
+        </div>
+        <div class="gallery-overlay">🔍</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px;" class="reveal">
+      <p style="color:rgba(255,255,255,0.6);font-size:.87rem;font-style:italic;">
+        📸 Dokumentasi foto akan ditambahkan setelah konten tersedia. Silakan kirimkan foto kegiatan ke kami!
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── HISTORY ── -->
+<section id="history">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">📖 Perjalanan Kami</div>
+      <h2 class="section-title">History ECrora Learning Center</h2>
+    </div>
+    <div class="history-layout">
+      <div class="history-visual reveal-left">
+        <div class="history-card-main">
+          <div class="history-year">ECrora</div>
+          <div class="history-founded">Learning Center — Manado, Sulawesi Utara</div>
+          <div style="font-size:.9rem;color:rgba(255,255,255,0.8);line-height:1.7;margin-bottom:20px;">
+            "Kami percaya setiap anak itu unik dan hebat. Tugas kami adalah membantu mereka menemukan potensi terbaiknya."
+          </div>
+          <div class="history-badges">
+            <div class="history-badge">🦉 Terpercaya</div>
+            <div class="history-badge">🏆 Berpengalaman</div>
+            <div class="history-badge">💙 Profesional</div>
+          </div>
+        </div>
+        <div class="history-float">
+          <div class="history-float-num">500+</div>
+          <div class="history-float-label">Murid Terlayani</div>
+        </div>
+      </div>
+
+      <div class="reveal-right">
+        <div class="section-sub" style="max-width:100%;margin-bottom:30px;color:rgba(255,255,255,0.85);">
+          ECrora Learning Center berdiri dengan visi menjadi mitra terpercaya bagi setiap keluarga di Kota Manado
+          dalam mendampingi tumbuh kembang anak secara optimal. Berawal dari semangat para pendidik muda yang
+          berdedikasi, ECrora kini telah berkembang menjadi lembaga pendidikan non-formal yang dipercaya ratusan
+          keluarga di seluruh Kota Manado.
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="tl-dot"></div>
+            <div>
+              <div class="tl-year">Awal Berdiri</div>
+              <div class="tl-text">ECrora Learning Center didirikan dengan program Bahasa Inggris dan Calistung perdana di Kota Manado.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-dot"></div>
+            <div>
+              <div class="tl-year">Berkembang</div>
+              <div class="tl-text">Menambah program Matematika, Bimbingan Belajar Sekolah, dan Sensori & Motorik. Murid bertambah pesat.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-dot"></div>
+            <div>
+              <div class="tl-year">Ekspansi</div>
+              <div class="tl-text">Meluncurkan layanan Private Class — pengajar datang ke rumah — menjangkau seluruh Kota Manado.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-dot"></div>
+            <div>
+              <div class="tl-year">Kini</div>
+              <div class="tl-text">ECrora terus berinovasi dan menjadi pilihan utama keluarga untuk pendampingan anak berkebutuhan khusus.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONI ── -->
+<section id="testimoni">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">💬 Testimoni</div>
+      <h2 class="section-title">Apa Kata Mereka?</h2>
+      <p class="section-sub">Kepercayaan orang tua murid adalah motivasi terbesar kami untuk terus berkembang.</p>
+    </div>
+    <div class="testimony-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Anak saya yang sebelumnya susah fokus, sekarang jauh lebih baik setelah mengikuti program Sensori & Motorik di ECrora. Pengajarnya sangat sabar dan profesional!"</div>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div>
+            <div class="testi-name">Sarah M.</div>
+            <div class="testi-role">Orang tua murid, Manado</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.1s">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Program Bahasa Inggris ECrora luar biasa! Dalam 3 bulan, putri saya sudah berani berbicara bahasa Inggris dengan percaya diri. Highly recommended!"</div>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div>
+            <div class="testi-name">Rini K.</div>
+            <div class="testi-role">Orang tua murid, Manado</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.2s">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Private class-nya sangat membantu anak saya yang memiliki speech delay. Perkembangan yang terlihat nyata dalam waktu singkat. Terima kasih ECrora!"</div>
+        <div class="testi-author">
+          <div class="testi-avatar">D</div>
+          <div>
+            <div class="testi-name">David T.</div>
+            <div class="testi-role">Orang tua murid, Manado</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.3s">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Nilai matematika anak saya naik drastis setelah bimbel di ECrora. Metode pengajarannya kreatif dan menyenangkan, anak jadi suka matematika!"</div>
+        <div class="testi-author">
+          <div class="testi-avatar">L</div>
+          <div>
+            <div class="testi-name">Linda S.</div>
+            <div class="testi-role">Orang tua murid, Manado</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section id="faq">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">❓ FAQ</div>
+      <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
+      <p class="section-sub">Temukan jawaban untuk pertanyaan umum seputar program ECrora.</p>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-q">Berapa usia minimum untuk mendaftar?<span class="faq-arrow">▼</span></div>
+        <div class="faq-a">ECrora menerima murid dari segala usia — mulai dari anak usia dini (3+ tahun), remaja, hingga dewasa. Program disesuaikan dengan usia dan kemampuan masing-masing.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Apakah ada konsultasi gratis sebelum mendaftar?<span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Ya! Kami menawarkan konsultasi & observasi perkembangan anak secara GRATIS. Guru kami akan datang langsung ke rumah Anda dengan biaya transport hanya Rp 50.000 untuk seluruh Kota Manado.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Berapa kali pertemuan dalam seminggu?<span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Jadwal belajar disesuaikan dengan kebutuhan dan kesepakatan bersama. Umumnya 2–3 kali pertemuan per minggu untuk hasil optimal. Khusus private class, jadwal 100% fleksibel sesuai keinginan Anda.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Apakah ECrora menangani anak berkebutuhan khusus?<span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Ya! ECrora memiliki program khusus untuk anak dengan Speech Delay, ADHD, dan keterlambatan perkembangan lainnya. Pengajar kami terlatih dan berpengalaman dalam menangani berbagai kondisi khusus.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Bagaimana cara mendaftar?<span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Daftar mudah! Cukup hubungi kami via WhatsApp di 081342662184 (Ms. Christy Rambing) atau isi formulir kontak di website ini. Kami akan menghubungi Anda dalam 1×24 jam untuk jadwal konsultasi.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Apakah bisa trial class dulu?<span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Tentu bisa! Manfaatkan promo konsultasi & observasi gratis kami sebagai langkah pertama. Tim ECrora akan mengevaluasi kebutuhan anak dan merekomendasikan program yang paling tepat.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── KONTAK ── -->
+<section id="kontak">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-tag">📞 Hubungi Kami</div>
+      <h2 class="section-title">Ayo Mulai Perjalanan Belajar!</h2>
+      <p class="section-sub">Kami siap membantu Anda menemukan program terbaik untuk anak. Hubungi kami sekarang!</p>
+    </div>
+    <div class="kontak-grid">
+      <div class="reveal-left">
+        <h3 class="kontak-title">Informasi Kontak</h3>
+        <p class="kontak-desc">Tim ECrora siap menjawab pertanyaan Anda kapan saja. Jangan ragu untuk menghubungi kami!</p>
+        <div class="contact-items">
+          <a href="https://wa.me/6281342662184?text=Halo%20ECrora%2C%20saya%20ingin%20bertanya%20tentang%20program!" target="_blank" class="contact-item">
+            <div class="contact-item-icon ci-wa">💬</div>
+            <div>
+              <div class="contact-item-label">WhatsApp</div>
+              <div class="contact-item-value">081342662184 (Ms. Christy Rambing)</div>
+            </div>
+          </a>
+          <a href="https://www.facebook.com/ECroraLearningCenter" target="_blank" class="contact-item">
+            <div class="contact-item-icon ci-fb">📘</div>
+            <div>
+              <div class="contact-item-label">Facebook</div>
+              <div class="contact-item-value">ECrora Learning Center</div>
+            </div>
+          </a>
+          <a href="mailto:ecrora.learningcenter@gmail.com" class="contact-item">
+            <div class="contact-item-icon ci-mail">✉️</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value">ecrora.learningcenter@gmail.com</div>
+            </div>
+          </a>
+          <div class="contact-item" style="cursor:default;">
+            <div class="contact-item-icon ci-loc">📍</div>
+            <div>
+              <div class="contact-item-label">Lokasi</div>
+              <div class="contact-item-value">Kota Manado, Sulawesi Utara</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kontak-form reveal-right">
+        <div class="form-title">💌 Kirim Pesan</div>
+        <div class="form-group">
+          <label>Nama Lengkap *</label>
+          <input type="text" id="fNama" placeholder="Nama Anda...">
+        </div>
+        <div class="form-group">
+          <label>Nomor WhatsApp *</label>
+          <input type="tel" id="fWa" placeholder="08xxxxxxxxxx">
+        </div>
+        <div class="form-group">
+          <label>Usia Anak / Murid</label>
+          <input type="text" id="fUsia" placeholder="Contoh: 7 tahun">
+        </div>
+        <div class="form-group">
+          <label>Program yang Diminati</label>
+          <select id="fProgram">
+            <option value="">-- Pilih Program --</option>
+            <option>Bahasa Inggris</option>
+            <option>Calistung</option>
+            <option>Matematika</option>
+            <option>Bimbingan Belajar Sekolah</option>
+            <option>Sensori & Motorik</option>
+            <option>Pendampingan Anak Berkebutuhan Khusus</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Pesan / Pertanyaan</label>
+          <textarea id="fPesan" placeholder="Tulis pertanyaan atau informasi tambahan..."></textarea>
+        </div>
+        <button class="form-submit" onclick="sendToWA()">Kirim via WhatsApp 🚀</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand reveal">
+      <div class="logo-wrap">
+        <div class="owl">🦉</div>
+        <div class="brand-name">ECrora</div>
+      </div>
+      <p>Learning Center terpercaya di Kota Manado yang mendampingi tumbuh kembang anak secara menyeluruh — dari anak-anak, remaja, hingga dewasa.</p>
+      <div style="display:flex;gap:12px;margin-top:20px;">
+        <a href="https://wa.me/6281342662184" target="_blank" style="width:40px;height:40px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:1.1rem;text-decoration:none;transition:transform .3s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'">💬</a>
+        <a href="https://www.facebook.com/ECroraLearningCenter" target="_blank" style="width:40px;height:40px;border-radius:50%;background:#1877f2;display:flex;align-items:center;justify-content:center;font-size:1.1rem;text-decoration:none;transition:transform .3s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'">📘</a>
+        <a href="mailto:ecrora.learningcenter@gmail.com" style="width:40px;height:40px;border-radius:50%;background:#ea4335;display:flex;align-items:center;justify-content:center;font-size:1.1rem;text-decoration:none;transition:transform .3s;" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform='scale(1)'">✉️</a>
+      </div>
+    </div>
+    <div class="footer-col reveal">
+      <h4>Program</h4>
+      <ul>
+        <li><a href="#layanan">Bahasa Inggris</a></li>
+        <li><a href="#layanan">Calistung</a></li>
+        <li><a href="#layanan">Matematika</a></li>
+        <li><a href="#layanan">Bimbel Sekolah</a></li>
+        <li><a href="#layanan">Sensori & Motorik</a></li>
+        <li><a href="#layanan">Anak Berkebutuhan Khusus</a></li>
+      </ul>
+    </div>
+    <div class="footer-col reveal">
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#harga">Harga</a></li>
+        <li><a href="#benefit">Benefit</a></li>
+        <li><a href="#dokumentasi">Dokumentasi</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#testimoni">Testimoni</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </div>
+    <div class="footer-col reveal">
+      <h4>Kontak</h4>
+      <ul>
+        <li><a href="https://wa.me/6281342662184" target="_blank">📱 081342662184</a></li>
+        <li><a href="mailto:ecrora.learningcenter@gmail.com">✉️ Email Kami</a></li>
+        <li><a href="https://www.facebook.com/ECroraLearningCenter" target="_blank">📘 Facebook</a></li>
+        <li><a href="#kontak">📍 Manado, Sulut</a></li>
+      </ul>
+      <div style="margin-top:20px;background:rgba(255,193,7,0.1);border:1px solid var(--yellow);border-radius:10px;padding:14px;">
+        <div style="font-size:.78rem;color:var(--yellow);font-weight:700;margin-bottom:4px;">⏰ Jam Operasional</div>
+        <div style="font-size:.82rem;color:rgba(255,255,255,0.75);">Senin – Sabtu<br>08.00 – 20.00 WITA</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 <span>ECrora Learning Center</span>. All Rights Reserved. | Manado, Sulawesi Utara</p>
+    <p style="margin-top:6px;">Bersama ECrora, dukung anak tumbuh cerdas, kreatif, dan inovatif untuk masa depan yang lebih gemilang! 💙</p>
+  </div>
+</footer>
+
+<!-- Floating WA button -->
+<a href="https://wa.me/6281342662184?text=Halo%20ECrora%2C%20saya%20ingin%20konsultasi!" target="_blank" class="wa-float" title="Chat via WhatsApp">💬</a>
+
+<!-- Scroll top button -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ── BUBBLES ──
+(function(){
+  const c = document.getElementById('bubblesContainer');
+  for(let i=0;i<18;i++){
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const s = 30+Math.random()*120;
+    b.style.cssText = `
+      width:${s}px; height:${s}px;
+      left:${Math.random()*100}%;
+      animation-duration:${8+Math.random()*14}s;
+      animation-delay:${Math.random()*12}s;
+    `;
+    c.appendChild(b);
+  }
+})();
+
+// ── STARS ──
+(function(){
+  const sf = document.getElementById('starField');
+  for(let i=0;i<25;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    s.style.cssText=`
+      left:${Math.random()*100}%; top:${Math.random()*100}%;
+      animation-delay:${Math.random()*2}s;
+      animation-duration:${1.5+Math.random()*2}s;
+      width:${4+Math.random()*5}px; height:${4+Math.random()*5}px;
+      opacity:${0.3+Math.random()*0.7};
+    `;
+    sf.appendChild(s);
+  }
+})();
+
+// ── NAV ACTIVE & SCROLL ──
+const nav = document.getElementById('mainNav');
+const scrollTopBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY>50);
+  scrollTopBtn.classList.toggle('visible', window.scrollY>400);
+  updateActiveNav();
+});
+
+function updateActiveNav(){
+  const sections = document.querySelectorAll('section[id]');
+  let cur='';
+  sections.forEach(s=>{ if(window.scrollY>=s.offsetTop-120) cur=s.id; });
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.remove('active');
+    if(a.getAttribute('href')==='#'+cur) a.classList.add('active');
+  });
+}
+
+// ── HAMBURGER ──
+const hb = document.getElementById('hamburger');
+const mm = document.getElementById('mobileMenu');
+hb.addEventListener('click',()=>{ mm.classList.toggle('open'); });
+function closeMobile(){ mm.classList.remove('open'); }
+
+// ── COUNTERS ──
+function animateCounter(el, target, suffix=''){
+  let start=0, duration=2000, step=target/100;
+  const timer=setInterval(()=>{
+    start+=step;
+    if(start>=target){ el.textContent=target+suffix; clearInterval(timer); return; }
+    el.textContent=Math.floor(start)+suffix;
+  }, duration/100);
+}
+let counted=false;
+function startCounters(){
+  if(counted) return; counted=true;
+  animateCounter(document.getElementById('counterStudents'),500,'+');
+  animateCounter(document.getElementById('counterPrograms'),6,'');
+  animateCounter(document.getElementById('counterYears'),5,'+');
+}
+
+// ── INTERSECTION OBSERVER ──
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      if(e.target.id==='home'||e.target.closest('#home')) startCounters();
+    }
+  });
+},{threshold:0.1});
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el=>observer.observe(el));
+
+// Start counters when hero is in view
+const heroObs = new IntersectionObserver((entries)=>{
+  if(entries[0].isIntersecting) startCounters();
+},{threshold:.3});
+heroObs.observe(document.getElementById('home'));
+
+// ── FAQ ──
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement;
+    const wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  });
+});
+
+// ── FORM → WA ──
+function sendToWA(){
+  const nama    = document.getElementById('fNama').value.trim();
+  const wa      = document.getElementById('fWa').value.trim();
+  const usia    = document.getElementById('fUsia').value.trim();
+  const program = document.getElementById('fProgram').value;
+  const pesan   = document.getElementById('fPesan').value.trim();
+
+  if(!nama||!wa){ alert('⚠️ Mohon isi Nama dan Nomor WhatsApp terlebih dahulu!'); return; }
+
+  const msg = encodeURIComponent(
+    `Halo ECrora! 👋\n\n` +
+    `Nama: ${nama}\n` +
+    `No. WA: ${wa}\n` +
+    `Usia Murid: ${usia||'-'}\n` +
+    `Program: ${program||'-'}\n` +
+    `Pesan: ${pesan||'-'}\n\n` +
+    `Saya ingin tahu lebih lanjut tentang program ECrora. Terima kasih! 🙏`
+  );
+  window.open(`https://wa.me/6281342662184?text=${msg}`,'_blank');
+}
+
+// ── SMOOTH ACTIVE NAV on load ──
+updateActiveNav();
+</script>
+</body>
+</html>
